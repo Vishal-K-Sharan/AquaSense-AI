@@ -1,0 +1,11 @@
+AQUASENSE AI — STUDENT PROTOTYPE
+================================
+1. Open START-HERE.html in Chrome, Edge or Brave. It contains the Windows setup,
+   ThingSpeak and OpenWeather setup, online deployment and troubleshooting steps.
+2. For a no-install classroom demo, open offline/index.html.
+3. For the actual full-stack website, follow Part 2 of START-HERE.html.
+4. TESTS.md and QA-LOG.txt contain the completed QA record.
+
+All Demo readings and pump controls are simulations. Physical pump actuation
+is intentionally absent. Actual API connectivity still needs your real keys and
+authorized sensor channel. Do not publish .env or firmware secrets.h.

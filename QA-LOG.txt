@@ -1,0 +1,140 @@
+Clean install from extracted QA source archive
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 83 packages in 8s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+RUN node --version
+v24.24.0
+PASS node --version
+
+RUN npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> vite build && node offline.js
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1668 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:   0.28 kB
+dist/assets/index-3iSgO2XK.css  222.98 kB │ gzip: 161.45 kB
+dist/assets/index-DwYb9r7V.js   259.30 kB │ gzip:  82.15 kB
+✓ built in 5.98s
+PASS npm run build
+
+RUN npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test tests/*.test.js
+
+✔ every whole-number probability converts exactly, including 57% (1.937379ms)
+✔ 57% threshold blocks equal OpenWeather probability end-to-end (7.809155ms)
+✔ soil and rain comparison matrix covers all equality and bounds (0.676038ms)
+✔ freshness exact cutoffs and future tolerance (0.430082ms)
+✔ null latest row and impossible timestamps preserve prior valid history (4.220103ms)
+✔ out-of-order sensor feed cannot use an older final row for advice (1.49505ms)
+✔ zero readings remain valid; missing readings and malformed weather are rejected (7.609387ms)
+✔ client payload validation safely rejects malformed history and UI values (1.054162ms)
+✔ formatting respects decision boundaries without mislabeling other readings (0.210494ms)
+✔ whole-number limits and required profile names are enforced consistently (0.355019ms)
+✔ demo history resets when clock goes backwards and remains bounded (0.971018ms)
+✔ forecast gap and city mismatch do not produce advice; current data retained (1.339708ms)
+✔ dry (1.787526ms)
+✔ wet (0.237474ms)
+✔ healthy (0.14067ms)
+✔ cloudy (0.122062ms)
+✔ fault (0.132638ms)
+✔ exact limits and custom limits (0.285566ms)
+✔ bad fields block (0.29508ms)
+✔ expired, future or absent sources block (0.21455ms)
+✔ mock provider separation, units and key omission (2.89735ms)
+✔ bad forecast is not zero rain (1.727937ms)
+✔ latest incomplete row never falls back (0.492354ms)
+✔ HTTP errors and transport failure (2.194102ms)
+✔ unconfigured server never fetches (0.192958ms)
+✔ cache deduplicates concurrent dashboard requests (0.28798ms)
+✔ wrong city, corrupt JSON and missing feeds fail closed (0.514888ms)
+✔ current weather stays available when forecast transport fails (0.258055ms)
+✔ provider errors identify action without leaking secrets (0.547997ms)
+✔ valid history remains available when latest observation fails (0.401489ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.089414
+PASS npm test
+AquaSense running
+
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/browser.py
+4 viewport widths × 3 languages pass
+Scenarios, pump, chart and stored settings pass
+Unconfigured backend, mocked live refresh, outage and recovery pass
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/browser.py
+
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/integration.py
+Offline demo, pause, resume, mode reselect, cancel and Live guidance passed
+AquaSense running
+Browser through Express with fixture APIs passed valid feeds
+AquaSense running
+Browser through Express with fixture APIs passed missing forecast
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/integration.py
+
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/controls.py
+Five scenes, auto/manual/start/stop including disabled state, pause/resume and history controls PASS
+Both settings/connection entry points, save/reset/cancel/Escape, invalid fields, limit extremes, persistence and language navigation PASS
+Telemetry, weather and forecast expiry, wall-clock changes without fresh data, and manual recovery PASS
+Repeated timestamps: no misleading chart fill, one time tick, complete ADC table PASS
+Malformed data/JSON, backend 503, refresh, timed poll, client timeout, delayed response isolation and zero page errors PASS
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/controls.py
+
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/faults.py
+sensor401 PASS
+sensor403 PASS
+sensor404 PASS
+sensor500 PASS
+sensorNetwork PASS
+Timeout returned after 7.8 s
+sensorTimeout PASS
+sensorBadJson PASS
+sensorEmpty PASS
+sensorNull PASS
+sensorMissing PASS
+sensorInvalid PASS
+sensorBadTimestamp PASS
+sensorOrder PASS
+sensorStale PASS
+sensorFuture PASS
+weather401 PASS
+weatherStale PASS
+weatherMissing PASS
+weatherMalformed PASS
+forecast429 PASS
+forecast500 PASS
+forecastBadJson PASS
+forecastExpired PASS
+forecastMissing PASS
+forecastGap PASS
+forecastWrongCity PASS
+forecastEmpty PASS
+zero PASS
+boundary57 PASS
+29 actual browser-to-Express fixture cases passed.
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/faults.py
+
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/layout.py
+120 viewport/language/scenario combinations; all settings dialogs and 44px controls passed
+Live unavailable/configuration layouts: 12 combinations passed
+Standalone photo embedded; no external HTTP requests or page errors
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -u tests/layout.py
+
+ALL QA SUITES PASSED

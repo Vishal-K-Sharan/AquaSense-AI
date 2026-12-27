@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaSense AI — Start here</title>
+<style>
+:root{--ink:#203b30;--sub:#50665b;--green:#216647;--light:#eaf3e8;--line:#dbe3d9;--amber:#8c4f13;--bg:#f4f7f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#204b37;color:white;padding:36px max(20px,calc((100vw - 940px)/2));padding-right:20px}
+header h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.025em}header p{margin:12px 0 0;color:#dcf0d4;font-size:17px;max-width:680px}
+main{max-width:980px;padding:24px 20px 44px;margin:0 auto}nav,.card,.note{border:1px solid var(--line);border-radius:12px;background:white;padding:20px 24px;margin-bottom:18px;min-width:0}
+nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;margin:9px 0 0;padding-left:20px}nav strong{font-size:15px;color:var(--sub)}a{color:#17633f;text-underline-offset:2px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #a86920;outline-offset:3px}
+h2{font-size:25px;letter-spacing:-.018em;line-height:1.25;margin:0 0 15px}h3{font-size:18px;margin:23px 0 7px;color:#28533d}p{margin:9px 0}ol,ul{padding-left:23px;margin:10px 0}li{margin:8px 0}.num{color:#2d7450}
+pre{background:#19392c;color:#f2f8ed;border-radius:8px;padding:13px 16px;overflow:auto;font:14px/1.55 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+code{font-family:Consolas,"Courier New",monospace;font-size:.93em}p code,li code,td code{background:#eff3ee;color:#214c36;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{border-left:5px solid #518b5f;background:#f1f7ee;margin:14px 0;padding:13px 15px}.warn{border-left-color:#b67834;background:#fff7e9;color:#784613}.note strong{display:block;margin-bottom:3px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14.5px;margin:13px 0}th,td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf3eb;color:#28533d}td:first-child{font-weight:600}footer{max-width:980px;margin:auto;padding:0 20px 26px;color:var(--sub);font-size:13px}.pill{display:inline-block;background:#e5f0e1;color:#215c3d;font-weight:650;font-size:13px;border-radius:20px;padding:5px 10px;margin:3px 0 9px}
+@media(max-width:620px){header{padding:25px 16px}main{padding:15px 12px 30px}nav,.card{padding:17px 15px}nav ul{grid-template-columns:1fr}h2{font-size:22px}pre{font-size:13px; padding:11px}th,td{padding:8px;font-size:13px}}
+@media print{body{background:white;font-size:11pt}header{background:white!important;color:var(--ink);padding:0 0 12px}header p{color:var(--sub)}main{padding:0}nav{display:none}.card{border:0;padding:0;margin:20px 0;break-inside:auto}.note,pre,table{break-inside:avoid}pre{background:#eef3ee;color:#173b2a;white-space:pre-wrap}a{color:#163c2a}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>AquaSense AI<br>Start here</h1>
+<p>Beginner's guide to the tested student prototype. Run on Windows, connect authorized IoT and weather APIs, and publish your web application.</p>
+</header>
+<main>
+<nav aria-label="Guide contents"><strong>IN THIS GUIDE</strong><ul>
+<li><a href="#demo">1. Open the instant demo</a></li>
+<li><a href="#windows">2. Run the full website on Windows</a></li>
+<li><a href="#iot">3. Configure ThingSpeak</a></li>
+<li><a href="#weather">4. Configure OpenWeather</a></li>
+<li><a href="#env">5. Connect and verify Live mode</a></li>
+<li><a href="#deploy">6. Deploy online with GitHub and Render</a></li>
+<li><a href="#trouble">7. Troubleshooting</a></li>
+<li><a href="#checks">8. Test evidence and official references</a></li>
+</ul></nav>
+
+<section class="card" id="demo">
+<span class="pill">No installation · Demo mode</span>
+<h2>1. Open the instant demo</h2>
+<ol>
+<li>Download the ZIP. In Windows File Explorer, right-click it and select <strong>Extract All</strong>. Choose a folder on your PC and select Extract.</li>
+<li>Open the extracted <strong>AquaSense</strong> folder. Open <strong>offline</strong> and double-click <strong>index.html</strong>. It should open in Chrome, Edge or Brave.</li>
+<li>Choose <strong>Pause demo</strong> and select a scenario. The chart, recommendation and automatic pump simulation change together. Resume demo to show the simulated readings updating.</li>
+</ol>
+<p>You can also open <a href="offline/index.html">offline/index.html</a> from this guide if both files are in the extracted project. All readings in Demo are illustrative; the pump is a simulation. Live mode requires the server setup below.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scenario</th><th>What to demonstrate</th></tr></thead>
+<tbody><tr><td>Dry soil</td><td>22% soil, 8% rain chance → Irrigate</td></tr>
+<tr><td>After rainfall</td><td>72% soil, 78% rain chance → wait</td></tr>
+<tr><td>Healthy field</td><td>54% soil, 12% rain chance → wait</td></tr>
+<tr><td>Dry soil + rain likely</td><td>22% soil, 75% rain chance → wait</td></tr>
+<tr><td>Sensor failure</td><td>Missing reading → advice paused and simulated pump off</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="card" id="windows">
+<span class="pill">Full-stack website · Windows</span>
+<h2>2. Run the full website on Windows</h2>
+<h3>A. Install Node.js</h3>
+<ol>
+<li>Visit the <a href="https://nodejs.org/en/download/archive/v24.24.0">official Node.js 24.24.0 download page</a>. This is the release used for the QA run. Download the Windows <strong>.msi</strong> installer for your computer (x64 for most Intel/AMD PCs, ARM64 for a Windows ARM PC). Install Node with npm and the PATH option enabled.</li>
+<li>Close existing terminals. Press Start, search for <strong>Command Prompt</strong> and open it. Enter these commands separately.</li>
+</ol>
+<pre>node --version
+npm --version</pre>
+<p>You should see Node v24.24.0 and an npm version. If Windows cannot find either command, reopen Command Prompt after installing Node.</p>
+
+<h3>B. Open the correct project folder</h3>
+<p>In File Explorer, open the extracted <strong>AquaSense</strong> folder where you can see <code>package.json</code>, <code>server.js</code> and <code>.env.example</code>. Click the address bar at the top, type <code>cmd</code> and press Enter. A Command Prompt opens in that folder.</p>
+<p>Alternatively, change to the folder from Command Prompt. Replace the example path with the real path on your computer.</p>
+<pre>cd /d "C:\Users\YOUR_NAME\Downloads\AquaSense-Complete-Package\AquaSense"
+dir package.json</pre>
+<p>If <code>dir package.json</code> says File Not Found, go into the folder containing that file before continuing.</p>
+
+<h3>C. Install, build and run</h3>
+<p>In the same Command Prompt, run each command and wait for it to finish. The first command installs the dependencies recorded in the lockfile and needs an internet connection.</p>
+<pre>npm ci
+npm run build
+npm start</pre>
+<p>After the final command, you should see <code>AquaSense running</code>. Keep the window open. In your browser, navigate to <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<div class="note"><strong>Success check</strong>The dashboard opens in Demo mode and all five scenarios work. It does not require API keys yet. Do not open the root source index.html directly; use the localhost address for the full app.</div>
+<p>To stop the server, return to Command Prompt and press <strong>Ctrl+C</strong>. To run it later, reopen Command Prompt in the same folder and enter <code>npm start</code>. After changing source code, run the build command again before starting.</p>
+</section>
+
+<section class="card" id="iot">
+<h2>3. Configure ThingSpeak</h2>
+<p>ThingSpeak is the cloud service that stores measurements from the ESP sensor node. The website reads the channel; the sensor hardware publishes to it. For classroom demonstration without hardware, stay in Demo rather than posting invented field readings as real measurements.</p>
+<ol>
+<li>Go to <a href="https://thingspeak.mathworks.com/">ThingSpeak</a> and sign in with your authorized MathWorks account.</li>
+<li>Open Channels → My Channels, then create a new channel. Name it <strong>AquaSense Field</strong>.</li>
+<li>Enable the following fields in the listed order and save the channel. The number and unit of each field must match the application.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Label</th><th>Expected value</th></tr></thead><tbody>
+<tr><td>1</td><td>Soil moisture (%)</td><td>0–100 percent</td></tr>
+<tr><td>2</td><td>Field temperature (°C)</td><td>0–50 °C for this DHT11 prototype</td></tr>
+<tr><td>3</td><td>Field humidity (%)</td><td>0–100 percent</td></tr>
+<tr><td>4</td><td>Raw soil ADC</td><td>Optional raw integer reading</td></tr>
+</tbody></table></div>
+<ol start="4">
+<li>Record the numeric <strong>Channel ID</strong> shown on your channel page.</li>
+<li>Open the channel's API Keys area. Copy its <strong>Read API Key</strong> for the website. Keep the channel private unless sharing the data publicly is authorized.</li>
+<li>For an existing public channel you are authorized to use, a read key can be left blank. Never use the write key in the website configuration.</li>
+</ol>
+<div class="note"><strong>Live readings need an actual feed</strong>The channel must contain recent entries with fields 1, 2 and 3 together. The project includes ESP32 and ESP8266 telemetry sketches and a supervised hardware setup reference (<a href="WIRING_GUIDE.md">WIRING_GUIDE.md</a>). The code has no physical pump control. Actual sensor assembly, credential configuration on the board and calibration should be completed under faculty supervision.</div>
+</section>
+
+<section class="card" id="weather">
+<h2>4. Configure OpenWeather</h2>
+<ol>
+<li>Go to <a href="https://openweathermap.org/appid">OpenWeather API setup</a> and use your authorized account. Verify the email address if prompted.</li>
+<li>In the account's API keys section, copy the key used for Current Weather and the <strong>5-day / 3-hour forecast</strong>. Verify your account has access to both endpoints. A newly issued key can take time to become active; OpenWeather's FAQ says activation may take up to two hours.</li>
+<li>Choose a city and two-letter country code matching the actual field. For the Kolar example, use <code>Kolar,IN</code>.</li>
+</ol>
+<p>The existing tested prototype uses the provider's still-available city-name lookup. OpenWeather labels it deprecated, so confirm the returned city and review its geographic-coordinate API for future development.</p>
+<div class="note warn"><strong>Keep API keys private</strong>Do not put keys in screenshots, public code, browser-side JavaScript or copied URLs. Use only your own authorized keys. Check current provider quotas and use an approved no-cost account where available; no payment is needed for Demo.</div>
+</section>
+
+<section class="card" id="env">
+<h2>5. Connect and verify Live mode</h2>
+<h3>A. Create your local configuration</h3>
+<p>Stop the running server using Ctrl+C. Open the Command Prompt in the AquaSense project folder (as explained above). Run:</p>
+<pre>if not exist .env copy .env.example .env
+notepad .env</pre>
+<p>Notepad opens the existing <code>.env</code> file. Edit the values below. The placeholders are examples only; replace them with your own values. You can leave a provider's settings blank if you do not have credentials yet.</p>
+<pre>THINGSPEAK_CHANNEL_ID=YOUR_NUMERIC_CHANNEL_ID
+THINGSPEAK_READ_KEY=YOUR_PRIVATE_CHANNEL_READ_KEY
+OPENWEATHER_KEY=YOUR_OPENWEATHER_API_KEY
+WEATHER_CITY=Kolar,IN
+PORT=3000</pre>
+<p>For an authorized public ThingSpeak channel, make the read key line <code>THINGSPEAK_READ_KEY=</code>. Save with Ctrl+S and close Notepad. The actual name must be <code>.env</code> without <code>.txt</code> appended. Check the filename using <code>dir /a .env*</code>.</p>
+<h3>B. Restart and check</h3>
+<pre>npm start</pre>
+<ol>
+<li>Open <a href="http://localhost:3000">http://localhost:3000</a>, then select <strong>Live</strong> in the header.</li>
+<li>Wait for the provider states to update. Press Refresh if needed. Confirm that ThingSpeak and OpenWeather both report Connected and that the city and sensor timestamps are correct.</li>
+<li>Compare the displayed field temperature, moisture and humidity with the real ThingSpeak entries. Weather temperature is separate. A valid forecast shows up to four 3-hour intervals.</li>
+<li>For a developer check, open <a href="http://localhost:3000/api/dashboard">http://localhost:3000/api/dashboard</a> in a new tab. This returns the normalized field, weather and server check time. It should never include API keys. Do not post private readings in screenshots.</li>
+</ol>
+<p>The client checks every 30 seconds; cached data may delay changes briefly. The rule waits if soil moisture is at least 35% or the first rain probability is at least 55%, using configurable illustrative limits. Advice pauses when required data is missing, stale or invalid. Live does not silently replace missing measurements with a simulation.</p>
+</section>
+
+<section class="card" id="deploy">
+<span class="pill">Online deployment · Full backend</span>
+<h2>6. Deploy online with GitHub and Render</h2>
+<p>Render can run a Node web service that serves both the built React website and its Express API on a single public HTTPS address. The full website needs a running backend. Publishing only static HTML would provide the demo without secure live API retrieval.</p>
+<div class="note warn"><strong>Public URL and field privacy</strong>The dashboard API is read-only and currently has no login. A private GitHub repository does not protect the site's public API. For a college presentation, deploy first with the API variables blank and use Demo. Only enable Live on the public service if the channel contains authorized shareable readings and your instructor approves access. For private field data use an access-controlled deployment before adding private keys. Do not enable a payment plan unless appropriately authorized.</div>
+
+<h3>A. Install Git and create your repository</h3>
+<ol>
+<li>Install <a href="https://git-scm.com/install/win">Git for Windows</a> from the official download page. Keep the standard Git installer options and reopen Command Prompt.</li>
+<li>On <a href="https://github.com/new">GitHub's new repository page</a>, use your authorized account to create a repository named <code>aquasense-ai</code>. Choose Private if appropriate. Create an empty repository without an initial README, license or gitignore since the project already has its files.</li>
+<li>Open Command Prompt inside the extracted AquaSense folder, not its outer parent folder. Confirm the project file exists, then initialize a repository.</li>
+</ol>
+<pre>git --version
+dir package.json
+git init -b main
+git add .
+git diff --cached --name-only</pre>
+<div class="note"><strong>Review the staged file list before committing.</strong>It must contain <code>package.json</code>, <code>package-lock.json</code>, code, assets and <code>.env.example</code>. The supplied <code>.gitignore</code> excludes <code>.env</code>, <code>secrets.h</code>, <code>node_modules</code> and <code>dist</code>. If any private credential file is listed, stop and remove it from staging before continuing. The example file should remain blank.</div>
+<p>If Git asks for a name or email, set your chosen GitHub identity for this repository using the following commands. Replace the placeholders with your own preferred name and GitHub email (a GitHub no-reply address is suitable if you use one).</p>
+<pre>git config user.name "YOUR_NAME"
+git config user.email "YOUR_GITHUB_EMAIL"</pre>
+<p>Commit the project and connect to the repository you just created. Replace <code>YOUR_USERNAME</code> with your actual GitHub username, or copy the HTTPS URL from the empty repository's setup screen.</p>
+<pre>git commit -m "AquaSense tested prototype"
+git remote add origin https://github.com/YOUR_USERNAME/aquasense-ai.git
+git remote -v
+git push -u origin main</pre>
+<p>If prompted, complete GitHub authentication in the browser. If the push fails, check the repository URL and sign-in permissions. After the push, open the repository on GitHub and verify that <code>package.json</code> is visible at the root and no actual secrets are present.</p>
+
+<h3>B. Create the Render web service</h3>
+<ol>
+<li>Open the <a href="https://dashboard.render.com/">Render dashboard</a> with your authorized account. Create a new <strong>Web Service</strong> and connect the GitHub repository. Allow access only to the selected repository if possible.</li>
+<li>In the service form choose your main branch. Use a free instance if offered for your account; check the current limits. Fill the following settings.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>aquasense-ai (or a unique service name)</td></tr>
+<tr><td>Language / Runtime</td><td>Node</td></tr>
+<tr><td>Branch</td><td>main</td></tr>
+<tr><td>Root Directory</td><td>Leave blank when package.json is at the GitHub root. If you uploaded an outer directory containing AquaSense, set it to AquaSense.</td></tr>
+<tr><td>Build Command</td><td><code>npm ci &amp;&amp; npm run build</code></td></tr>
+<tr><td>Start Command</td><td><code>npm start</code></td></tr>
+<tr><td>Health Check Path (if offered)</td><td><code>/</code></td></tr>
+</tbody></table></div>
+<p>In the environment variables section set <code>NODE_VERSION</code> to <code>24.24.0</code>, the version used for the prototype's tests. Leave PORT to Render, since the backend already reads the host-provided port. Do not upload your local <code>.env</code> file.</p>
+<ol start="3">
+<li>Deploy the service. Watch the build and start logs until the service is ready.</li>
+<li>Copy the generated public HTTPS address from the dashboard (the host provides an <code>onrender.com</code> address). Open it on your laptop and phone. Confirm the default Demo scenario works.</li>
+<li>Open the same HTTPS address with <code>/api/dashboard</code> appended. The endpoint should return JSON. With no credentials, both providers should report configuration-required states. This is the expected secure demo setup.</li>
+</ol>
+<div class="note"><strong>Free service behavior</strong>Render's current free web service policy may pause the service after inactivity. The first request after a pause can take longer to load. Open it before your presentation and check the host's current plan limits.</div>
+
+<h3>C. Optional authorized Live deployment</h3>
+<p>If sharing the readings is approved, use the service's environment/settings area to add the following variables. Use the actual server-side values, never commit them into GitHub.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody>
+<tr><td><code>THINGSPEAK_CHANNEL_ID</code></td><td>Your channel ID</td></tr>
+<tr><td><code>THINGSPEAK_READ_KEY</code></td><td>Read key for an authorized private channel; blank for public access</td></tr>
+<tr><td><code>OPENWEATHER_KEY</code></td><td>Your activated key</td></tr>
+<tr><td><code>WEATHER_CITY</code></td><td>Field city, e.g. Kolar,IN</td></tr>
+</tbody></table></div>
+<p>Save, use the host's restart or redeploy action if needed, and test the public site's Live mode. Check that returned readings match your authorized data and the requested location. If a provider fails, use Demo for presenting until the issue is resolved.</p>
+<p>When you make future source changes locally, build/test them, review the staged changes for credentials, commit and push the same branch. A linked Render service can automatically build and deploy new commits when auto-deploy is enabled. Review its logs and test the URL after each update.</p>
+</section>
+
+<section class="card" id="trouble">
+<h2>7. Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody>
+<tr><td>node or npm is not recognized</td><td>Install Node.js 24 from the official installer, ensure PATH is enabled, then reopen Command Prompt.</td></tr>
+<tr><td>npm cannot find package.json</td><td>Open the inner AquaSense folder using File Explorer's address bar. Check <code>dir package.json</code>.</td></tr>
+<tr><td>PowerShell blocks npm.ps1</td><td>Use Command Prompt for the guide's commands, or <code>npm.cmd</code> in PowerShell. You do not need to disable Windows script security.</td></tr>
+<tr><td>npm ci fails</td><td>Check your internet connection, Node version and presence of the included lockfile. Re-run the exact command; read the first error line.</td></tr>
+<tr><td>localhost will not open</td><td>Check that npm run build succeeded and npm start is still running. For EADDRINUSE (port occupied), stop your earlier server or change <code>PORT=3001</code> in .env and visit http://localhost:3001 after restart.</td></tr>
+<tr><td>Setup required</td><td>Fill in the proper local .env values or host environment variables, save and restart the server. Verify .env is not .env.txt.</td></tr>
+<tr><td>Check access key / check city or channel</td><td>Confirm the read key and channel ID, the OpenWeather key activation and API access, and city country-code spelling. Check the two provider accounts separately.</td></tr>
+<tr><td>No data / invalid reading</td><td>Verify the actual feed contains fields 1–3 in one row, correct units, and valid timestamps/values. Check the provider's forecast availability. The prototype stops guidance rather than invent missing readings.</td></tr>
+<tr><td>Out of date</td><td>Check sensor uploads, the provider timestamps and the first forecast interval. Telemetry older than 120 seconds pauses advice. Current weather also expires at the prototype's freshness limit. Investigate the source before relying on the advice.</td></tr>
+<tr><td>Request limit reached / unavailable</td><td>Check provider usage limits, key permissions and connectivity. Avoid repeatedly pressing refresh; the prototype caches requests and retries periodically.</td></tr>
+<tr><td>Render build/start error</td><td>Check the root path, Node version, exact build and start commands, deployment logs, and that package-lock.json is committed. Let the host set PORT. No live API keys are required to deploy Demo.</td></tr>
+<tr><td>Deployed website loads slowly</td><td>The free instance may be waking up. Check the Render service status/logs and wait for it to become available before the presentation.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="checks">
+<h2>8. Test evidence and official references</h2>
+<p>This package preserves the clean-tested version. Its documented QA run passed 30 automated tests, 29 mock-provider browser cases, five browser suites, 120 responsive combinations and 12 Live configuration layouts. Real provider connectivity, physical hardware and public deployment have not been verified without the required credentials and hardware.</p>
+<p>Read <a href="TESTS.md">TESTS.md</a> for test scope and <a href="QA-LOG.txt">QA-LOG.txt</a> for actual output. To run the quick Node test suite, open Command Prompt in the project folder after npm ci and enter:</p>
+<pre>npm test</pre>
+<p>The README contains instructions for the full Playwright QA runner. Stop any running local service before running it. The test suite deliberately uses fixtures and will not actuate a pump.</p>
+<h3>Official service guides</h3>
+<ul>
+<li><a href="https://nodejs.org/en/download/archive/v24.24.0">Node.js 24.24.0 Windows installers</a></li>
+<li><a href="https://www.mathworks.com/help/thingspeak/collect-data-in-a-new-channel.html">ThingSpeak channel creation</a> and <a href="https://www.mathworks.com/help/thingspeak/channel-control.html">channel API keys</a></li>
+<li><a href="https://openweathermap.org/appid">OpenWeather API key setup</a>, <a href="https://openweathermap.org/faq">account FAQ</a>, <a href="https://openweathermap.org/api/current">current weather</a> and <a href="https://openweathermap.org/api/forecast5">forecast</a></li>
+<li><a href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github">GitHub's local code publishing guide</a> and <a href="https://git-scm.com/install/win">Git for Windows</a></li>
+<li><a href="https://render.com/docs/deploy-node-express-app">Render's Express deployment guide</a>, <a href="https://render.com/docs/node-version">Node version</a>, <a href="https://render.com/docs/configure-environment-variables">environment variables</a> and <a href="https://render.com/docs/free">free service limitations</a></li>
+</ul>
+</section>
+</main>
+<footer>AquaSense AI · IDT student prototype · Guide updated 27 December 2026. Software behavior and example thresholds are illustrative. Provider screens and plan availability may change.</footer>
+</body>
+</html>
